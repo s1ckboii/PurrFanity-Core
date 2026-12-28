@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.1] - 2026-12-28
+
+### Changed
+- Members of internal classes are marked `internal` too. Nothing public changed.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added

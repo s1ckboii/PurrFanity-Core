@@ -12,22 +12,22 @@ namespace PurrFanity
         internal struct Token
         {
             // The whole word, with symbols on its ends ($hit, a$$)
-            public int start;
-            public int end;
+            internal int start;
+            internal int end;
 
             // Without those symbols (shit!!! -> shit)
-            public int coreStart;
-            public int coreEnd;
+            internal int coreStart;
+            internal int coreEnd;
 
             // Letter runs, for phrases
-            public int runStart;
-            public int runCount;
+            internal int runStart;
+            internal int runCount;
 
-            public bool hasLetter;
+            internal bool hasLetter;
             
             // Only punctuation before it: s.h.i.t
-            public bool glued;
-            public bool single;
+            internal bool glued;
+            internal bool single;
         }
 
         // A match on a word that's ordinary in another language, settled once the whole text is read

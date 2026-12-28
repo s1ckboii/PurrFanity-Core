@@ -14,56 +14,56 @@ namespace PurrFanity
 
     internal sealed class ProfanityEntry
     {
-        public string word;
-        public ProfanityCategory category;
-        public string[] replacements;
-        public MatchKind kind;
+        internal string word;
+        internal ProfanityCategory category;
+        internal string[] replacements;
+        internal MatchKind kind;
 
         // Bit of the language the word came from, 0 for lists without one
-        public uint language;
-        public string languageCode;
+        internal uint language;
+        internal string languageCode;
 
         // Spelled with letters that only some languages use (ász)
-        public bool special;
+        internal bool special;
 
         // The same word listed in another language (idióta in hu, idiota in es), in load order
-        public ProfanityEntry sibling;
+        internal ProfanityEntry sibling;
 
-        public bool anchoredStart => kind == MatchKind.Exact || kind == MatchKind.Prefix;
-        public bool anchoredEnd => kind == MatchKind.Exact || kind == MatchKind.Suffix;
+        internal bool anchoredStart => kind == MatchKind.Exact || kind == MatchKind.Prefix;
+        internal bool anchoredEnd => kind == MatchKind.Exact || kind == MatchKind.Suffix;
     }
 
     // An allowed *piece* of a word, for roots that show up inside ordinary words (szarvas)
     internal struct AllowedPiece
     {
-        public string letters;
-        public bool start;
-        public bool end;
-        public uint languages;
+        internal string letters;
+        internal bool start;
+        internal bool end;
+        internal uint languages;
     }
 
     // One character of checked text, with the letters it could stand for
     internal struct Glyph
     {
-        public char letter;
+        internal char letter;
 
         // Special characters or numbers can be used to evade filters, like "b4stard" or "sh1t"
-        public string alternates;
+        internal string alternates;
 
         // Runs of two or more count as stretched letters
-        public int run;
+        internal int run;
 
         // A symbol that may just be stuck in between letters: fu|ck, fu$ck
-        public bool filler;
+        internal bool filler;
     }
 
     // Phrases are stored as letter runs, so "fuuuccck" still matches "fuck"
     internal sealed class ProfanityPhrase
     {
-        public ProfanityEntry entry;
+        internal ProfanityEntry entry;
         // Hi Xu, remember my string[][] in lhud? ..Am sorry for the pain I caused you, I WILL do it over and over.
-        public char[][] letters;
-        public int[][] counts;
+        internal char[][] letters;
+        internal int[][] counts;
     }
 
     // Folded words in one flat table, so neither adding nor looking up allocates and the GC has nothing to walk
@@ -82,9 +82,9 @@ namespace PurrFanity
         
         private int _poolLength;
 
-        public int Count { get; private set; }
+        internal int Count { get; private set; }
 
-        public void Reserve(int words, int characters)
+        internal void Reserve(int words, int characters)
         {
             if (words > _hashes.Length)
             {
@@ -102,7 +102,7 @@ namespace PurrFanity
                 Rehash(NextPowerOfTwo(Math.Max(64, words * 2)));
         }
 
-        public void Add(string text, int start, int end, uint languages)
+        internal void Add(string text, int start, int end, uint languages)
         {
             if (end <= start)
                 return;
@@ -134,7 +134,7 @@ namespace PurrFanity
         }
 
         // The languages the word is listed for, 0 when it isn't
-        public uint Find(string text, int start, int end)
+        internal uint Find(string text, int start, int end)
         {
             if (Count == 0 || end <= start)
                 return 0;
@@ -143,7 +143,7 @@ namespace PurrFanity
             return slot >= 0 && _slots[slot] != Empty ? _languages[_slots[slot] - 1] : 0;
         }
 
-        public void Clear()
+        internal void Clear()
         {
             Array.Clear(_slots, 0, _slots.Length);
             Count = 0;
@@ -228,31 +228,31 @@ namespace PurrFanity
     // Letters as indexes into flat arrays instead of an object per letter
     internal sealed class Trie
     {
-        public const int Root = 0;
-        public const int None = -1;
+        internal const int Root = 0;
+        internal const int None = -1;
 
-        public char[] letters = Array.Empty<char>();
-        public int[] firstChild = Array.Empty<int>();
-        public int[] nextSibling = Array.Empty<int>();
+        internal char[] letters = Array.Empty<char>();
+        internal int[] firstChild = Array.Empty<int>();
+        internal int[] nextSibling = Array.Empty<int>();
 
         // Head of the node's entry chain, None when no word ends here
-        public int[] firstEntry = Array.Empty<int>();
-        public int count;
+        internal int[] firstEntry = Array.Empty<int>();
+        internal int count;
 
-        public Trie()
+        internal Trie()
         {
             Reserve(64);
             Clear();
         }
 
-        public bool HasChildren(int node)
+        internal bool HasChildren(int node)
         {
             return firstChild[node] != None;
         }
 
-        public bool IsEmpty => firstChild[Root] == None;
+        internal bool IsEmpty => firstChild[Root] == None;
 
-        public int Child(int node, char letter)
+        internal int Child(int node, char letter)
         {
             for (var child = firstChild[node]; child != None; child = nextSibling[child])
             {
@@ -263,7 +263,7 @@ namespace PurrFanity
             return None;
         }
 
-        public int GetOrAdd(int node, char letter)
+        internal int GetOrAdd(int node, char letter)
         {
             int child = Child(node, letter);
 
@@ -280,7 +280,7 @@ namespace PurrFanity
             return child;
         }
 
-        public void Reserve(int nodes)
+        internal void Reserve(int nodes)
         {
             if (nodes <= letters.Length)
                 return;
@@ -292,7 +292,7 @@ namespace PurrFanity
             Array.Resize(ref firstEntry, size);
         }
 
-        public void Clear()
+        internal void Clear()
         {
             count = 1;
             letters[Root] = '\0';

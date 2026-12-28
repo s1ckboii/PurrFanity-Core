@@ -23,7 +23,7 @@ namespace PurrFanity
 
         private const string SequenceLetters = "wmmnuhavkdbo";
 
-        public static bool IsLeetSymbol(char character)
+        internal static bool IsLeetSymbol(char character)
         {
             return character switch
             {
@@ -33,7 +33,7 @@ namespace PurrFanity
         }
 
         // Zero width characters and combining marks, skipped inside a word
-        public static bool IsInvisible(char c)
+        internal static bool IsInvisible(char c)
         {
             if (c < '̀')
                 return false;
@@ -42,19 +42,19 @@ namespace PurrFanity
             return category == UnicodeCategory.NonSpacingMark || category == UnicodeCategory.EnclosingMark || category == UnicodeCategory.Format;
         }
 
-        public static bool IsWordChar(char c, bool detectEvasion)
+        internal static bool IsWordChar(char c, bool detectEvasion)
         {
             return IsLetter(c) || char.IsDigit(c) || (detectEvasion && IsLeetSymbol(c)) || IsInvisible(c);
         }
 
         // Letters, and symbols drawn as one (ⓕ)
-        public static bool IsLetter(char c)
+        internal static bool IsLetter(char c)
         {
             return char.IsLetter(c) || (c >= 'Ⓐ' && c <= 'ⓩ') || (c >= '⒜' && c <= '⒵');
         }
 
         // How many characters from index read as one: a sequence, one word character, or 0 when it isn't part of a word
-        public static int WordCharLength(string text, int index, bool detectEvasion)
+        internal static int WordCharLength(string text, int index, bool detectEvasion)
         {
             if (detectEvasion && Sequence(text, index, out _) is var length && length > 0)
                 return length;
@@ -63,7 +63,7 @@ namespace PurrFanity
         }
 
         // Length of a look-alike sequence at index, 0 when there's none
-        public static int Sequence(string text, int index, out char letter)
+        internal static int Sequence(string text, int index, out char letter)
         {
             letter = '\0';
             var first = text[index];
@@ -94,7 +94,7 @@ namespace PurrFanity
         }
 
         // Lowercase, no accents, look-alikes from other scripts mapped to latin
-        public static char Fold(char character)
+        internal static char Fold(char character)
         {
             if (character < 128)
             {
@@ -231,7 +231,7 @@ namespace PurrFanity
         }
 
         // One reading per character, for phrases
-        public static char Leet(char character)
+        internal static char Leet(char character)
         {
             if (char.IsLetter(character))
                 return character;
@@ -241,7 +241,7 @@ namespace PurrFanity
         }
 
         // What else a character could be, null when nothing
-        public static string Alternates(string text, int index)
+        internal static string Alternates(string text, int index)
         {
             var character = text[index];
 
