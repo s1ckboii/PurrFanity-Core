@@ -6,8 +6,9 @@ The profanity filter and word lists behind PurrFanity, with no game engine in it
 |---|---|
 | Unity | [PurrFanity-Unity](https://github.com/s1ckboii/PurrFanity-Unity) |
 | Godot | [PurrFanity-Godot](https://github.com/s1ckboii/PurrFanity-Godot) |
+| Unreal | [PurrFanity-Unreal](https://github.com/s1ckboii/PurrFanity-Unreal) |
 
-This repository is for working on the filter and the word lists themselves. PurrFanity-Unity adds it to a project as the package `dev.purrnet.purrfanity.core`, PurrFanity-Godot downloads it when the addon is turned on.
+This repository is for working on the filter and the word lists themselves. PurrFanity-Unity adds it to a project as the package `dev.purrnet.purrfanity.core`, PurrFanity-Godot downloads it when the addon is turned on, PurrFanity-Unreal when the project first builds.
 
 ## Languages
 
