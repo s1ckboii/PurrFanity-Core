@@ -24,6 +24,7 @@ This repository is for working on the filter and the word lists themselves. Purr
 | Folder | What it is |
 |---|---|
 | `Runtime/Engine` | The filter: matching, evasion, languages, the list format and `WordListLoader` |
+| `Cpp~` | The same filter in plain C++17, for engines that don't run C# (Unreal) |
 | `Runtime/Resources/PurrFanity/WordLists` | The built-in word lists, one folder per language and region |
 | `Documentation~/WordLists.md` | The list format, regions, several languages and adding a language |
 
@@ -39,6 +40,29 @@ string clean = filter.Filter("what the hell");   // "what the ****"
 ```
 
 `ReadMyFile` gets paths like `en-US/mild` and returns that file's text, or null when there's no such file.
+
+## The C++ filter
+
+`Cpp~/Source` is the C# filter ported to C++17, with no dependencies. It works on UTF-16 text (`std::u16string`) like C# does, and reads letters, digits and case the way C# does for Latin, Greek, Cyrillic and fullwidth text, so both filters give the same result for the same text. Unity skips folders ending in `~`, so it never sees this one.
+
+```cpp
+#include "PurrFanity.h"
+
+using namespace PurrFanity;
+
+ProfanityDictionary dictionary;
+WordListLoader::Load(dictionary, { u"en-US", u"hu" }, ProfanityCategory::All, ReadMyFile);
+
+ProfanityFilterSettings settings;
+settings.action = ProfanityAction::Mask;
+
+ProfanityFilter filter(dictionary, settings);
+String clean = filter.Filter(u"what the hell");   // u"what the ****"
+```
+
+`ReadMyFile` is `bool(const String& path, String& text)`: it gets paths like `en-US/mild`, fills in that file's text and returns false when there's no such file. Matches point into the dictionary, so keep it alive and unchanged while you use them.
+
+A change to `Runtime/Engine` needs the same change in `Cpp~/Source`, so both filters keep giving the same results.
 
 ## Contributing
 
