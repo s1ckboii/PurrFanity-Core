@@ -1,6 +1,6 @@
 {
   "name": "dev.purrnet.purrfanity.core",
-  "version": "0.4.5",
+  "version": "0.5.0",
   "displayName": "PurrFanity Core",
   "description": "The profanity filter and word lists behind PurrFanity, with no engine in it. Unity users want the PurrFanity package, which brings this along.",
   "unity": "2022.3",

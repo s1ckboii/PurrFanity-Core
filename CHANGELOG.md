@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.4.5] - 2026-12-30
+## [0.5.0] - 2026-12-30
 
 ### Added
 - `Cpp~`: the filter in plain C++17 for engines that don't run C#, the first being Unreal. Same matching, evasion, languages, list format and loader as the C# one, and it reads letters and case like C# for Latin, Greek, Cyrillic and fullwidth text.
